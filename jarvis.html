@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self'; connect-src https://confetti-storage-think.ngrok-free.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="jarvis-api-origin" content="https://confetti-storage-think.ngrok-free.dev">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Джарвис</title>
+  <link rel="stylesheet" href="./mini-42bba25488d8f956-app.css"><link rel="stylesheet" href="./mini-42bba25488d8f956-voice.css"><link rel="stylesheet" href="./mini-42bba25488d8f956-jarvis.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="./mini-42bba25488d8f956-app.js" defer></script><script src="./mini-42bba25488d8f956-voice.js" defer></script><script src="./mini-42bba25488d8f956-home.js" defer></script><script src="./mini-42bba25488d8f956-appearance.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header class="brand"><span class="mark" aria-hidden="true"><img src="./mini-42bba25488d8f956-jarvis-logo-v2.png" alt="" width="42" height="42" decoding="async"></span><div class="brand-name"><strong>Джарвис</strong><small>Всё важное рядом</small></div><span class="demo">Рабочая база</span></header>
+  <main>
+    <div id="status" role="status" aria-live="polite"></div>
+    <section id="list-screen" aria-labelledby="title">
+      <div class="voice-entry">
+        <div class="jarvis-console">
+          <img class="jarvis-emblem" src="./mini-42bba25488d8f956-jarvis-logo-v2.png" alt="" aria-hidden="true" width="1254" height="1254" decoding="async" fetchpriority="high">
+          <div class="jarvis-console-body"><p class="jarvis-label">ГОЛОСОВОЙ ВВОД</p><button id="voice-auto" class="voice-primary" type="button" disabled><span class="voice-primary-copy"><strong><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3m-3 0h6"/></svg><span>Сказать Джарвису</span></strong><small>Заметка, задача, напоминание</small></span></button></div>
+        </div>
+        <p id="voice-help" class="voice-hint">Надиктуйте — затем проверьте и сохраните.</p>
+        <section id="voice-panel" class="voice-panel" hidden aria-label="Голосовой ввод"><div class="recording-mark" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i></div><p id="voice-status" role="status">Запись…</p><div class="form-actions voice-actions"><button id="voice-stop" class="primary" type="button">Остановить</button><button id="voice-cancel" type="button">Отмена записи</button></div></section>
+      </div>
+      <button id="add-home" class="shortcut-button" type="button">Создать ярлык</button>
+      <div class="heading"><div class="heading-name"><h1 id="title">Заметки</h1><span class="count" id="count"></span></div><button id="add" class="add-button" type="button" aria-label="Добавить запись" title="Добавить запись"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <p id="subtitle" class="sr-only">Сохраните мысль, чтобы вернуться к ней позже.</p>
+      <button id="voice-start" class="voice-button" type="button" disabled><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3m-3 0h6"/></svg><span class="voice-section-label">Продиктовать заметку</span></button>
+      <div class="tools"><label class="search"><span class="sr-only">Поиск записей</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Поиск по записям" autocomplete="off"></label><div class="filter-fields"><label id="module-label"><span class="sr-only">Раздел</span><select id="module"><option value="">Все разделы</option></select></label><label id="topic-label"><span class="sr-only">Тема</span><select id="topic"><option value="">Все темы</option></select></label></div></div>
+      <div id="cards" class="cards"></div>
+      <details id="history-panel"><summary><span>История доставки</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary><p class="muted">Уведомления отправляет Telegram-бот.</p><div id="history"></div></details>
+      <div class="list-footer"><p class="footnote">Джарвис · Уведомления приходят через бота.</p></div>
+    </section>
+    <section id="editor-screen" hidden aria-labelledby="editor-title">
+      <button id="back" class="text-button" type="button"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>К записям</button>
+      <div class="editor-heading"><p class="eyebrow">ПРОВЕРЬТЕ ПЕРЕД СОХРАНЕНИЕМ</p><h1 id="editor-title">Новая запись</h1></div>
+      <details id="transcript-panel" hidden><summary><span>Распознанная фраза</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary><p id="transcript"></p></details>
+      <form id="editor"><label id="body-field">Текст<textarea name="text" id="body" maxlength="2000" rows="6" required placeholder="Что хотите сохранить?"></textarea></label><div id="note-fields" class="field-pair"><label>Раздел<select id="edit-module"><option value="">Без раздела</option></select></label><label>Тема<select id="edit-topic"><option value="">Без темы</option></select></label></div><div id="date-fields"><label>Дата и время<input type="datetime-local" id="due" step="60"></label><small>Москва · МСК. Для задачи срок необязателен.</small></div><label id="repeat-field">Повтор<select id="repeat"><option value="once">Однократно</option><option value="daily">Ежедневно</option><option value="weekly">Еженедельно</option><option value="monthly">Ежемесячно</option></select></label><p id="repeat-hint" class="muted" hidden>В месяцы без выбранного числа уведомление пропускается.</p><p id="form-error" class="error" role="alert"></p><div class="form-actions editor-actions"><button type="submit" class="primary" id="save">Сохранить</button><button type="button" id="discard">Отмена</button></div></form>
+    </section>
+  </main>
+  <nav class="tabs" aria-label="Основная навигация">
+    <button data-tab="notes" aria-current="page" type="button"><span class="tab-icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="tab-label">Заметки</span></button>
+    <button data-tab="tasks" type="button"><span class="tab-icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span class="tab-label">Задачи</span></button>
+    <button data-tab="reminders" type="button"><span class="tab-icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 6 2 8H4c0-2 2-2 2-8M10 20h4"/></svg></span><span class="tab-label">Напоминания</span></button>
+  </nav>
+</div>
+<dialog id="confirm" aria-labelledby="confirm-title"><form method="dialog"><span class="dialog-mark" aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><path d="M12 8v5m0 4v.01"/><circle cx="12" cy="12" r="9"/></svg></span><h2 id="confirm-title">Подтвердить действие?</h2><p id="confirm-body"></p><div class="form-actions"><button value="cancel">Отмена</button><button value="yes" class="danger">Подтвердить</button></div></form></dialog>
+<dialog id="select-kind" aria-labelledby="select-kind-title"><form method="dialog"><p class="eyebrow">УТОЧНИМ ОДИН МОМЕНТ</p><h2 id="select-kind-title">Куда сохранить?</h2><p class="dialog-description">Выберите тип записи, затем проверьте черновик.</p><div class="kind-choices"><button value="notes" class="kind-choice"><span class="choice-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span>Заметка</span></button><button value="tasks" class="kind-choice"><span class="choice-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Задача</span></button><button value="reminders" class="kind-choice"><span class="choice-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" class="icon"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 6 2 8H4c0-2 2-2 2-8M10 20h4"/></svg></span><span>Напоминание</span></button></div><button value="cancel" class="dialog-cancel">Отмена</button></form></dialog>
+<dialog id="discard-confirm" aria-labelledby="discard-title"><form method="dialog"><h2 id="discard-title">Выйти без сохранения?</h2><p class="dialog-description">Изменения в этой записи не сохранятся.</p><div class="form-actions"><button value="discard">Выйти</button><button value="keep" class="primary" autofocus>Продолжить</button></div></form></dialog>
+</body></html>
