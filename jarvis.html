@@ -8,25 +8,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <title>Джарвис</title>
-  <link rel="stylesheet" href="./mini-42bba25488d8f956-app.css"><link rel="stylesheet" href="./mini-42bba25488d8f956-voice.css"><link rel="stylesheet" href="./mini-42bba25488d8f956-jarvis.css">
+  <link rel="stylesheet" href="./mini-678a8dec743477e0-app.css"><link rel="stylesheet" href="./mini-678a8dec743477e0-voice.css"><link rel="stylesheet" href="./mini-678a8dec743477e0-jarvis.css">
   <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
-  <script src="./mini-42bba25488d8f956-app.js" defer></script><script src="./mini-42bba25488d8f956-voice.js" defer></script><script src="./mini-42bba25488d8f956-home.js" defer></script><script src="./mini-42bba25488d8f956-appearance.js" defer></script>
+  <script src="./mini-678a8dec743477e0-app.js" defer></script><script src="./mini-678a8dec743477e0-voice.js" defer></script><script src="./mini-678a8dec743477e0-home.js" defer></script><script src="./mini-678a8dec743477e0-appearance.js" defer></script><script src="./mini-678a8dec743477e0-devices.js" defer></script>
 </head>
 <body>
 <div class="shell">
-  <header class="brand"><span class="mark" aria-hidden="true"><img src="./mini-42bba25488d8f956-jarvis-logo-v2.png" alt="" width="42" height="42" decoding="async"></span><div class="brand-name"><strong>Джарвис</strong><small>Всё важное рядом</small></div><span class="demo">Рабочая база</span></header>
+  <header class="brand"><span class="mark" aria-hidden="true"><img src="./mini-678a8dec743477e0-jarvis-logo-v2.png" alt="" width="42" height="42" decoding="async"></span><div class="brand-name"><strong>Джарвис</strong><small>Всё важное рядом</small></div><span class="demo">Рабочая база</span></header>
   <main>
     <div id="status" role="status" aria-live="polite"></div>
     <section id="list-screen" aria-labelledby="title">
       <div class="voice-entry">
         <div class="jarvis-console">
-          <img class="jarvis-emblem" src="./mini-42bba25488d8f956-jarvis-logo-v2.png" alt="" aria-hidden="true" width="1254" height="1254" decoding="async" fetchpriority="high">
+          <img class="jarvis-emblem" src="./mini-678a8dec743477e0-jarvis-logo-v2.png" alt="" aria-hidden="true" width="1254" height="1254" decoding="async" fetchpriority="high">
           <div class="jarvis-console-body"><p class="jarvis-label">ГОЛОСОВОЙ ВВОД</p><button id="voice-auto" class="voice-primary" type="button" disabled><span class="voice-primary-copy"><strong><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3m-3 0h6"/></svg><span>Сказать Джарвису</span></strong><small>Заметка, задача, напоминание</small></span></button></div>
         </div>
         <p id="voice-help" class="voice-hint">Надиктуйте — затем проверьте и сохраните.</p>
         <section id="voice-panel" class="voice-panel" hidden aria-label="Голосовой ввод"><div class="recording-mark" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i></div><p id="voice-status" role="status">Запись…</p><div class="form-actions voice-actions"><button id="voice-stop" class="primary" type="button">Остановить</button><button id="voice-cancel" type="button">Отмена записи</button></div></section>
       </div>
       <button id="add-home" class="shortcut-button" type="button">Создать ярлык</button>
+      <details id="mobile-panel" hidden><summary>Телефоны · Android</summary><p>Подключи APK Джарвиса к своим записям. Код действует 5 минут и только один раз. Передавай его только своему приложению.</p><button id="mobile-code" type="button">Получить код подключения</button><div id="mobile-code-result" hidden><label>Одноразовый код<input id="mobile-code-value" readonly autocomplete="off" spellcheck="false" aria-label="Одноразовый код подключения"></label><p id="mobile-code-status" role="status"></p><button id="mobile-code-copy" type="button">Копировать код</button></div><div id="mobile-devices"></div></details>
       <div class="heading"><div class="heading-name"><h1 id="title">Заметки</h1><span class="count" id="count"></span></div><button id="add" class="add-button" type="button" aria-label="Добавить запись" title="Добавить запись"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
       <p id="subtitle" class="sr-only">Сохраните мысль, чтобы вернуться к ней позже.</p>
       <button id="voice-start" class="voice-button" type="button" disabled><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3m-3 0h6"/></svg><span class="voice-section-label">Продиктовать заметку</span></button>
